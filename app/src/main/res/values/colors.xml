@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC6</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="surface">#FFF5F5F5</color>
+    <color name="on_surface">#FF121212</color>
+    <color name="primary">#FF6200EE</color>
+    <color name="primary_container">#FFEADDFF</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="on_primary_container">#FF380099</color>
+    <color name="secondary">#FF3700B3</color>
+    <color name="secondary_container">#FFEADDFF</color>
+    <color name="on_secondary">#FFFFFFFF</color>
+    <color name="on_secondary_container">#FF380099</color>
+    <color name="background">#FFFFFFFF</color>
+    <color name="on_background">#FF121212</color>
+    <color name="error">#FFB00020</color>
+    <color name="success">#FF1B5E20</color>
+    <color name="surface_variant">#FFE0E0E0</color>
+    <color name="on_surface_variant">#FF494949</color>
+    <color name="outline">#FF9E9E9E</color>
+    <color name="inverse_surface">#FF303030</color>
+    <color name="inverse_on_surface">#FFFFFFFF</color>
+    <color name="inverse_primary">#FFBB86FC</color>
+</resources>
