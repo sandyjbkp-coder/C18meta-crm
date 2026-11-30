@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colleges18 — Friendly Modern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#222222; --muted:#6b7280; --accent:#ff385c; --accent-hover:#e02e50;
+    --card:#ffffff; --border:#e5e7eb; --radius:12px; --font:'Nunito Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased}
+  body{background:#f3f4f6;color:var(--ink);font-family:var(--font);font-size:14px;height:100vh;overflow:hidden}
+  .shell{display:flex;height:100vh}
+  /* rail */
+  .rail{width:220px;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:10;box-shadow:2px 0 12px rgba(0,0,0,.04)}
+  .rail-brand{height:60px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--border);font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-0.5px}
+  .rail-nav{flex:1;overflow-y:auto;padding:16px 0}
+  .rail-section{padding:4px 16px 8px 16px;font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);font-weight:700;margin-bottom:10px}
+  .rail-item{display:flex;align-items:center;width:100%;padding:10px 16px;gap:12px;border-radius:var(--radius);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;text-align:left;transition:all .15s}
+  .rail-item:hover{background:#eef2ff;color:#4f46e5}
+  .rail-item.active{background:#eef2ff;color:#4f46e5;box-shadow:0 2px 6px rgba(79,70,229,.12)}
+  /* header */
+  .header{height:60px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;z-index:5;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .header-left{display:flex;align-items:center;gap:16px}
+  .search-wrap{position:relative;width:300px}
+  .search-wrap input{width:100%;height:40px;padding:0 14px 0 38px;background:#fff;border:1px solid var(--border);border-radius:20px;color:var(--ink);font-family:inherit;font-size:14px;outline:none}
+  .search-wrap input::placeholder{color:var(--muted)}
+  .search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,56,92,.1)}
+  .header-center{flex:1;max-width:560px;display:none;align-items:center;gap:8px}
+  .chip{height:28px;padding:0 14px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--muted);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer}
+  .chip:hover{border-color:var(--muted);color:var(--ink)}
+  .chip.active-chip{border-color:var(--accent);color:var(--accent);background:#fff1f2}
+  .header-right{display:flex;align-items:center;gap:10px}
+  .icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .icon-btn:hover{background:#f9fafb;color:var(--ink);border-color:var(--ink)}
+  .icon-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .icon-btn.primary:hover{background:var(--accent-hover)}
+  .badge{position:absolute;top:8px;right:6px;width:18px;height:18px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;border-radius:9px;display:flex;align-items:center;justify-content:center}
+  .avatar{width:38px;height:38px;border-radius:50%;background:#eef2ff;color:#4f46e5;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  /* main */
+  .main{flex:1;overflow-y:auto;background:#f3f4f6;padding:32px 40px}
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+  .page-title{font-weight:700;font-size:28px;color:var(--ink);letter-spacing:-0.5px}
+  .page-sub{color:var(--muted);font-size:15px;margin-top:6px}
+  .toolbar{display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+  .btn{height:42px;padding:0 20px;border-radius:22px;border:1px solid var(--border);background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .15s}
+  .btn:hover{background:#f9fafb;border-color:var(--muted);transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 12px rgba(255,56,92,.25)}
+  .btn.primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
+  .btn.sm{height:34px;padding:0 14px;border-radius:17px;font-size:13px}
+  .pill-group{display:flex;gap:8px;border:1px solid var(--border);border-radius:20px;padding:3px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .pill{height:26px;padding:0 12px;border-radius:12px;border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+  .pill:hover{color:var(--ink);background:#f9fafb}
+  .pill.active{background:var(--accent);color:#fff}
+  .filter-wrap{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;background:#fff;padding:2px 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .filter-wrap select{background:transparent;border:none;color:var(--ink);font-family:inherit;font-size:13px;outline:none}
+  /* table */
+  .table-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+  table{width:100%;border-collapse:collapse}
+  th{background:#f9fafb;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;text-align:left;padding:14px 18px;border-bottom:1px solid var(--border)}
+  td{padding:16px 18px;border-bottom:1px solid var(--border);font-size:14px;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fbfdff}
+  .avatar-cell{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#a5b4fc,#c4b5fd);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+  .student-info{display:flex;flex-direction:column;gap:3px}
+  .student-name{font-weight:700;color:var(--ink)}
+  .student-phone,.student-course,.student-desc{color:var(--muted);font-size:13px}
+  .status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700}
+  .status-new{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+  .status-contacted{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+  .status-qualified{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd}
+  .status-followup{background:#fed7aa;color:#c2410c;border:1px solid #fdba74}
+  .status-admission{background:#ccfbf1;color:#0f766e;border:1px solid #99f6e4}
+  .status-lost{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+  .dots{color:var(--muted);cursor:pointer;font-size:16px}
+  .dots:hover{color:var(--ink)}
+  .pagination{display:flex;align-items:center;gap:8px;margin-top:24px}
+  .page-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+  .page-btn:hover{border-color:var(--ink);background:#f9fafb;transform:translateY(-1px)}
+  .page-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  .page-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 6px rgba(255,56,92,.3)}
+  select.per-page{background:#fff;border:1px solid var(--border);color:var(--ink);padding:2px 10px;border-radius:8px;font-size:13px;font-weight:600}
+  /* drawer */
+  .detail-drawer{position:fixed;top:0;right:0;width:460px;height:100vh;background:#fff;border-left:1px solid var(--border);display:flex;flex-direction:column;z-index:20;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-24px 0 48px rgba(0,0,0,.12)}
+  .detail-drawer.open{transform:translateX(0)}
+  .drawer-header{height:64px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+  .drawer-name{font-weight:700;font-size:20px;letter-spacing:-0.3px}
+  .close-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:all .15s}
+  .close-btn:hover{background:#f9fafb;color:var(--ink)}
+  .drawer-tabs{display:flex;border-bottom:1px solid var(--border);overflow-x:auto}
+  .tab-btn{height:48px;padding:0 20px;border:none;background:transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:color .15s}
+  .tab-btn:hover{color:var(--ink)}
+  .tab-btn.active{color:var(--accent);border-bottom:3px solid var(--accent)}
+  .drawer-body{flex:1;overflow-y:auto;padding:24px}
+  .drawer-section{margin-bottom:28px}
+  .drawer-section-title{font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);margin-bottom:14px;font-weight:700}
+  .contact-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .contact-icon{width:38px;height:38px;border-radius:10px;background:#f3f4f6;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .contact-label{font-size:13px;color:var(--muted)}
+  .contact-value{flex:1;font-size:14px;color:var(--ink);font-weight:600;text-align:right}
+  .stage-wrap{border:1px solid var(--border);border-radius:10px;padding:16px;background:#f9fafb}
+  .stage-label{font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);margin-bottom:12px;font-weight:700}
+  select.stage-select{width:100%;height:42px;padding:0 14px;background:#fff;border:1px solid var(--border);border-radius:10px;color:var(--ink);font-size:14px;font-weight:600}
+  .note-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
+  .note-avatar{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#a5b4fc,#c4b5fd);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+  .note-meta{flex:1}
+  .note-author{font-size:13px;font-weight:700;color:var(--ink)}
+  .note-time{font-size:12px;color:var(--muted)}
+  .note-body{font-size:14px;color:var(--ink);margin-top:4px;line-height:1.5}
+  .send-bar{display:flex;gap:10px;border-top:1px solid var(--border);padding:16px 24px;background:#f9fafb}
+  .send-bar input{flex:1;height:42px;padding:0 16px;background:#fff;border:1px solid var(--border);border-radius:22px;color:var(--ink);font-size:14px;outline:none;box-shadow:0 2px 4px rgba(0,0,0,.03)}
+  .send-bar input:focus{border-color:var(--accent)}
+  .send-bar button{height:42px;padding:0 24px;border-radius:22px;background:var(--accent);color:#fff;border:none;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(255,56,92,.25)}
+  .send-bar button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+  .send-bar button:hover:not(:disabled){background:var(--accent-hover)}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:4px}
+  @media(max-width:900px){
+    .rail{position:absolute;z-index:30;transform:translateX(-100%);transition:transform .3s}
+    .rail.open{transform:translateX(0)}
+    .header-center{display:flex}
+    .main{padding:20px}
+    .detail-drawer{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">Colleges18</div>
+    <nav class="rail-nav">
+      <div class="rail-section">Navigation</div>
+      <button class="rail-item active">Dashboard</button>
+      <button class="rail-item">Leads</button>
+      <button class="rail-item">Counsellors</button>
+      <button class="rail-item">Lead Distribution</button>
+      <button class="rail-item">WhatsApp Dashboard</button>
+      <button class="rail-item">Tasks</button>
+      <div class="rail-section">Admissions</div>
+      <button class="rail-item">Admissions</button>
+      <button class="rail-item">Students</button>
+      <button class="rail-item">Reports</button>
+      <div class="rail-section">Settings</div>
+      <button class="rail-item">Settings</button>
+      <button class="rail-item">Users &amp; Roles</button>
+      <button class="rail-item">Audit Logs</button>
+      <button class="rail-item">Colleges</button>
+    </nav>
+  </aside>
+  <header class="header">
+    <div class="header-left">
+      <div class="search-wrap"><input type="text" placeholder="Search leads, students, phone, email..."></div>
+      <button class="icon-btn" aria-label="Notifications"><span class="badge">6</span>🔔</button>
+    </div>
+    <div class="header-center">
+      <button class="chip active-chip">All</button><button class="chip">New</button><button class="chip">Contacted</button>
+      <button class="chip">Qualified</button><button class="chip">Follow-up</button><button class="chip">Admission</button><button class="chip">Lost</button>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" aria-label="Refresh">↻</button>
+      <button class="btn primary">Add lead</button>
+      <div class="avatar">J</div>
+    </div>
+  </header>
+  <main class="main">
+    <div class="page-header"><div><div class="page-title">Leads</div><div class="page-sub">Manage your admission leads and applications</div></div><button class="btn primary sm" style="margin-left:auto;">Import past</button></div>
+    <div class="toolbar">
+      <div class="pill-group">
+        <button class="pill active">All <span style="opacity:.7">0</span></button>
+        <button class="pill">New <span style="opacity:.7">0</span></button>
+        <button class="pill">Contacted <span style="opacity:.7">0</span></button>
+        <button class="pill">Qualified <span style="opacity:.7">0</span></button>
+        <button class="pill">Follow-up <span style="opacity:.7">0</span></button>
+        <button class="pill">Admission <span style="opacity:.7">0</span></button>
+        <button class="pill">Lost <span style="opacity:.7">0</span></button>
+      </div>
+      <div class="filter-wrap"><select aria-label="More filters"><option>More filters</option></select></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:44px;"></th><th>Student</th><th style="width:150px;">Course</th><th style="width:110px;">Stage</th><th style="width:150px;">Received</th><th style="width:60px;"></th></tr></thead>
+        <tbody>
+          <tr><td><div class="avatar-cell">AS</div></td><td><div class="student-info"><div class="student-name">Ananya Singh</div><div class="student-phone">+91 98765 43210</div></div></td><td><div class="student-course">BBA</div><div class="student-desc">Bachelor of Business Admin.</div></td><td><span class="status-badge status-new">New</span></td><td>Today, 11:24 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">RP</div></td><td><div class="student-info"><div class="student-name">Rohan Patel</div><div class="student-phone">+91 90987 65432</div></div></td><td><div class="student-course">B.Tech CSE</div><div class="student-desc">Computer Science Engg.</div></td><td><span class="status-badge status-contacted">Contacted</span></td><td>Today, 10:58 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">KM</div></td><td><div class="student-info"><div class="student-name">Karan Mehta</div><div class="student-phone">+91 80123 45678</div></div></td><td><div class="student-course">BCA</div><div class="student-desc">Bachelor of Computer App.</div></td><td><span class="status-badge status-qualified">Qualified</span></td><td>Today, 10:35 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">PN</div></td><td><div class="student-info"><div class="student-name">Priya Nair</div><div class="student-phone">+91 77362 99881</div></div></td><td><div class="student-course">MBA</div><div class="student-desc">Master of Business Admin.</div></td><td><span class="status-badge status-followup">Follow-up</span></td><td>Today, 09:47 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">AS</div></td><td><div class="student-info"><div class="student-name">Arjun Sahu</div><div class="student-phone">+91 88123 45678</div></div></td><td><div class="student-course">BCA</div><div class="student-desc">Bachelor of Computer App.</div></td><td><span class="status-badge status-lost">Lost</span></td><td>Today, 09:12 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">NK</div></td><td><div class="student-info"><div class="student-name">Nidhi Kulkarni</div><div class="student-phone">+91 99087 65432</div></div></td><td><div class="student-course">B.Tech ECE</div><div class="student-desc">Electronics &amp; Comm.</div></td><td><span class="status-badge status-admission">Admission</span></td><td>Yesterday, 4:20 PM</td><td><span class="dots">⋮</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <button class="page-btn" disabled>←</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn" disabled>→</button>
+      <select class="per-page"><option>50 per page</option><option>100 per page</option><option>250 per page</option><option>500 per page</option></select>
+    </div>
+  </main>
+  <aside class="detail-drawer" id="detailDrawer">
+    <div class="drawer-header"><div class="drawer-name">Ananya Singh</div><button class="close-btn" onclick="closeDrawer()">✕</button></div>
+    <div class="drawer-tabs"><button class="tab-btn active">Overview</button><button class="tab-btn">Activity</button><button class="tab-btn">Notes</button><button class="tab-btn">Files</button></div>
+    <div class="drawer-body">
+      <div class="drawer-section"><div class="drawer-section-title">Contact</div>
+        <div class="contact-row"><div class="contact-icon">📞</div><div class="contact-label">Call</div><div class="contact-value">+91 98765 43210</div></div>
+        <div class="contact-row"><div class="contact-icon">💬</div><div class="contact-label">WhatsApp</div><div class="contact-value">+91 98765 43210</div></div>
+        <div class="contact-row"><div class="contact-icon">📱</div><div class="contact-label">SMS</div><div class="contact-value">+91 98765 43210</div></div>
+        <div class="contact-row"><div class="contact-icon">✉️</div><div class="contact-label">Email</div><div class="contact-value">ananya@example.com</div></div>
+      </div>
+      <div class="drawer-section"><div class="drawer-section-title">Stage</div>
+        <div class="stage-wrap"><div class="stage-label">Application stage</div><select class="stage-select"><option>New</option><option>Contacted</option><option>Qualified</option><option>Follow-up</option><option>Admission</option><option>Lost</option></select></div>
+      </div>
+      <div class="drawer-section"><div class="drawer-section-title">Notes</div>
+        <div class="note-item"><div class="note-avatar">NP</div><div class="note-meta"><div class="note-author">Neha Patel</div><div class="note-time">Today, 10:15 AM</div><div class="note-body">Interested in BBA, requested callback tomorrow.</div></div></div>
+        <div class="note-item"><div class="note-avatar">RK</div><div class="note-meta"><div class="note-author">Rohan Kapoor</div><div class="note-time">Yesterday, 4:30 PM</div><div class="note-body">Submitted documents via portal.</div></div></div>
+      </div>
+      <div class="send-bar"><input type="text" placeholder="Add a note..."><button disabled>Send</button></div>
+    </div>
+  </aside>
+</div>
+<script>
+  const rows=document.querySelectorAll('table tbody tr'),drawer=document.getElementById('detailDrawer'),drawerName=drawer.querySelector('.drawer-name');
+  rows.forEach(row=>{row.style.cursor='pointer';row.addEventListener('click',()=>{drawerName.textContent=row.querySelector('.student-name').textContent;drawer.classList.add('open');rows.forEach(r=>r.style.background='');row.style.background='#fbfdff';})});
+  function closeDrawer(){drawer.classList.remove('open')}
+  drawer.querySelector('.close-btn').addEventListener('click',closeDrawer);
+</script>
+</body>
+</html>
