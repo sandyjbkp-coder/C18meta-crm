@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colleges18 — Dark Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090a; --panel:#141516; --panel-hover:#1c1e23;
+    --ink:#f7f8f8; --muted:#a3a3a3; --accent:#5e6ad2; --accent-hover:#7983e1;
+    --hairline:#23252a; --radius:8px; --font:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:13px;height:100vh;overflow:hidden}
+  .shell{display:flex;height:100vh}
+  /* rail */
+  .rail{width:216px;background:var(--bg);border-right:1px solid var(--hairline);display:flex;flex-direction:column;z-index:10}
+  .rail-brand{height:48px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--hairline);font-weight:600;letter-spacing:-0.5px;color:var(--ink);font-size:15px}
+  .rail-nav{flex:1;overflow-y:auto;padding:8px 0}
+  .rail-section{padding:6px 12px;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:6px}
+  .rail-item{display:flex;align-items:center;width:100%;padding:8px 14px;gap:10px;border-radius:var(--radius);color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;text-align:left;transition:background .1s}
+  .rail-item:hover{background:var(--panel-hover);color:var(--ink)}
+  .rail-item.active{background:var(--panel);color:var(--ink);box-shadow:inset 2px 0 0 var(--accent)}
+  /* header */
+  .header{height:48px;background:var(--bg);border-bottom:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;z-index:5}
+  .header-left{display:flex;align-items:center;gap:16px}
+  .search-wrap{position:relative;width:260px}
+  .search-wrap input{width:100%;height:32px;padding:0 10px 0 34px;background:var(--panel);border:1px solid var(--hairline);border-radius:var(--radius);color:var(--ink);font-family:inherit;font-size:13px;outline:none}
+  .search-wrap input::placeholder{color:var(--muted);opacity:.7}
+  .header-center{flex:1;max-width:420px;display:none;align-items:center;gap:8px}
+  .chip{height:24px;padding:0 10px;border-radius:12px;border:1px solid var(--hairline);background:var(--panel);color:var(--muted);font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer}
+  .chip:hover{border-color:var(--muted);color:var(--ink)}
+  .chip.active-chip{border-color:var(--accent);color:var(--accent)}
+  .header-right{display:flex;align-items:center;gap:12px}
+  .icon-btn{width:32px;height:32px;border-radius:var(--radius);border:1px solid var(--hairline);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .icon-btn:hover{background:var(--panel-hover);color:var(--ink);border-color:var(--ink)}
+  .icon-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .icon-btn.primary:hover{background:var(--accent-hover)}
+  .badge{position:absolute;top:6px;right:2px;width:16px;height:16px;background:#ef4444;color:#fff;font-size:10px;font-weight:600;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--panel);border:1px solid var(--hairline)}
+  /* main */
+  .main{flex:1;overflow-y:auto;background:var(--bg);padding:24px 32px}
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .page-title{font-size:20px;font-weight:600;letter-spacing:-0.5px}
+  .page-sub{color:var(--muted);font-size:13px}
+  .toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .btn{height:32px;padding:0 14px;border-radius:var(--radius);border:1px solid transparent;background:var(--panel);color:var(--ink);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{background:var(--panel-hover)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.primary:hover{background:var(--accent-hover)}
+  .btn.sm{height:26px;padding:0 10px;font-size:12px}
+  .pill-group{display:flex;gap:6px;border:1px solid var(--hairline);border-radius:var(--radius);padding:2px;background:var(--panel)}
+  .pill{height:24px;padding:0 10px;border-radius:6px;border:none;background:transparent;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer}
+  .pill:hover{color:var(--ink)}
+  .pill.active{background:var(--accent);color:#fff}
+  .filter-wrap{display:flex;align-items:center;gap:10px;border:1px solid var(--hairline);border-radius:var(--radius);background:var(--panel);padding:2px 8px}
+  .filter-wrap select{background:transparent;border:none;color:var(--ink);font-family:inherit;font-size:12px;outline:none}
+  /* table */
+  .table-wrap{border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden}
+  table{width:100%;border-collapse:collapse;background:var(--panel)}
+  th{background:#0f1012;color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;text-align:left;padding:10px 14px;border-bottom:1px solid var(--hairline)}
+  td{padding:12px 14px;border-bottom:1px solid var(--hairline);font-size:13px;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:var(--panel-hover)}
+  .avatar-cell{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex-shrink:0}
+  .student-info{display:flex;flex-direction:column;gap:2px}
+  .student-name{font-weight:600;color:var(--ink)}
+  .student-phone,.student-course,.student-desc{color:var(--muted);font-size:12px}
+  .status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:10px;font-size:11px;font-weight:600}
+  .status-new{background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.35)}
+  .status-contacted{background:rgba(245,158,11,.12);color:#f59e0b;border:1px solid rgba(245,158,11,.35)}
+  .status-qualified{background:rgba(94,106,210,.12);color:#5e6ad2;border:1px solid rgba(94,106,210,.35)}
+  .status-followup{background:rgba(249,115,22,.12);color:#f97316;border:1px solid rgba(249,115,22,.35)}
+  .status-admission{background:rgba(16,185,129,.12);color:#10b981;border:1px solid rgba(16,185,129,.35)}
+  .status-lost{background:rgba(239,68,68,.12);color:#ef4444;border:1px solid rgba(239,68,68,.35)}
+  .dots{color:var(--muted);cursor:pointer}
+  .dots:hover{color:var(--ink)}
+  .pagination{display:flex;align-items:center;gap:8px;margin-top:16px}
+  .page-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--hairline);background:var(--panel);color:var(--ink);font-size:12px;cursor:pointer}
+  .page-btn:hover{border-color:var(--ink)}
+  .page-btn:disabled{opacity:.4;cursor:not-allowed}
+  .page-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  select.per-page{background:transparent;border:1px solid var(--hairline);color:var(--ink);padding:2px 8px;border-radius:6px;font-size:12px}
+  /* drawer */
+  .detail-drawer{position:fixed;top:0;right:0;width:420px;height:100vh;background:var(--panel);border-left:1px solid var(--hairline);display:flex;flex-direction:column;z-index:20;transform:translateX(100%);transition:transform .25s ease}
+  .detail-drawer.open{transform:translateX(0)}
+  .drawer-header{height:48px;border-bottom:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+  .drawer-name{font-weight:600;font-size:15px}
+  .close-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--hairline);background:transparent;color:var(--muted);cursor:pointer}
+  .close-btn:hover{background:var(--panel-hover);color:var(--ink)}
+  .drawer-tabs{display:flex;border-bottom:1px solid var(--hairline);overflow-x:auto}
+  .tab-btn{height:40px;padding:0 16px;border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+  .tab-btn:hover{color:var(--ink)}
+  .tab-btn.active{color:var(--ink);border-bottom:2px solid var(--accent)}
+  .drawer-body{flex:1;overflow-y:auto;padding:16px}
+  .drawer-section{margin-bottom:20px}
+  .drawer-section-title{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:10px;font-weight:600}
+  .contact-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--hairline)}
+  .contact-icon{width:32px;height:32px;border-radius:6px;background:#0f1012;border:1px solid var(--hairline);color:var(--muted);display:flex;align-items:center;justify-content:center}
+  .contact-label{font-size:12px;color:var(--muted)}
+  .contact-value{flex:1;font-size:13px;color:var(--ink);text-align:right}
+  .stage-wrap{border:1px solid var(--hairline);border-radius:var(--radius);padding:14px;background:#0f1012}
+  .stage-label{font-size:11px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  select.stage-select{width:100%;height:34px;padding:0 10px;background:var(--panel);border:1px solid var(--hairline);border-radius:6px;color:var(--ink);font-size:13px}
+  .note-item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--hairline)}
+  .note-avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .note-meta{flex:1}
+  .note-author{font-size:12px;font-weight:600;color:var(--ink)}
+  .note-time{font-size:11px;color:var(--muted)}
+  .note-body{font-size:13px;color:var(--ink);margin-top:4px}
+  .send-bar{display:flex;gap:8px;border-top:1px solid var(--hairline);padding:12px 16px;background:var(--panel)}
+  .send-bar input{flex:1;height:32px;padding:0 12px;background:#0f1012;border:1px solid var(--hairline);border-radius:6px;color:var(--ink);font-size:13px;outline:none}
+  .send-bar button{height:32px;padding:0 16px;border-radius:6px;background:var(--accent);color:#fff;border:none;font-size:13px;font-weight:500;cursor:pointer}
+  .send-bar button:disabled{opacity:.4;cursor:not-allowed}
+  .send-bar button:hover:not(:disabled){background:var(--accent-hover)}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#23252a;border-radius:4px}
+  @media(max-width:900px){
+    .rail{position:absolute;z-index:30;transform:translateX(-100%);transition:transform .25s}
+    .rail.open{transform:translateX(0)}
+    .header-center{display:flex}
+    .main{padding:16px}
+    .detail-drawer{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">Colleges18</div>
+    <nav class="rail-nav">
+      <div class="rail-section">Navigation</div>
+      <button class="rail-item active">Dashboard</button>
+      <button class="rail-item">Leads</button>
+      <button class="rail-item">Counsellors</button>
+      <button class="rail-item">Lead Distribution</button>
+      <button class="rail-item">WhatsApp Dashboard</button>
+      <button class="rail-item">Tasks</button>
+      <div class="rail-section">Admissions</div>
+      <button class="rail-item">Admissions</button>
+      <button class="rail-item">Students</button>
+      <button class="rail-item">Reports</button>
+      <div class="rail-section">Settings</div>
+      <button class="rail-item">Settings</button>
+      <button class="rail-item">Users &amp; Roles</button>
+      <button class="rail-item">Audit Logs</button>
+      <button class="rail-item">Colleges</button>
+    </nav>
+  </aside>
+  <header class="header">
+    <div class="header-left">
+      <div class="search-wrap"><input type="text" placeholder="Search leads, students, phone, email..."></div>
+      <button class="icon-btn" aria-label="Notifications"><span class="badge">6</span>🔔</button>
+    </div>
+    <div class="header-center">
+      <button class="chip active-chip">All</button><button class="chip">New</button><button class="chip">Contacted</button>
+      <button class="chip">Qualified</button><button class="chip">Follow-up</button><button class="chip">Admission</button><button class="chip">Lost</button>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" aria-label="Refresh">↻</button>
+      <button class="btn primary">Add lead</button>
+      <div class="avatar">J</div>
+    </div>
+  </header>
+  <main class="main">
+    <div class="page-header"><div><div class="page-title">Leads</div><div class="page-sub">Manage your admission leads and applications</div></div><button class="btn primary sm" style="margin-left:auto;">Import past</button></div>
+    <div class="toolbar">
+      <div class="pill-group">
+        <button class="pill active">All <span style="opacity:.6">0</span></button>
+        <button class="pill">New <span style="opacity:.6">0</span></button>
+        <button class="pill">Contacted <span style="opacity:.6">0</span></button>
+        <button class="pill">Qualified <span style="opacity:.6">0</span></button>
+        <button class="pill">Follow-up <span style="opacity:.6">0</span></button>
+        <button class="pill">Admission <span style="opacity:.6">0</span></button>
+        <button class="pill">Lost <span style="opacity:.6">0</span></button>
+      </div>
+      <div class="filter-wrap"><select aria-label="More filters"><option>More filters</option></select></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:44px;"></th><th>Student</th><th style="width:150px;">Course</th><th style="width:110px;">Stage</th><th style="width:150px;">Received</th><th style="width:60px;"></th></tr></thead>
+        <tbody>
+          <tr><td><div class="avatar-cell">AS</div></td><td><div class="student-info"><div class="student-name">Ananya Singh</div><div class="student-phone">+91 98765 43210</div></div></td><td><div class="student-course">BBA</div><div class="student-desc">Bachelor of Business Admin.</div></td><td><span class="status-badge status-new">New</span></td><td>Today, 11:24 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">RP</div></td><td><div class="student-info"><div class="student-name">Rohan Patel</div><div class="student-phone">+91 90987 65432</div></div></td><td><div class="student-course">B.Tech CSE</div><div class="student-desc">Computer Science Engg.</div></td><td><span class="status-badge status-contacted">Contacted</span></td><td>Today, 10:58 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">KM</div></td><td><div class="student-info"><div class="student-name">Karan Mehta</div><div class="student-phone">+91 80123 45678</div></div></td><td><div class="student-course">BCA</div><div class="student-desc">Bachelor of Computer App.</div></td><td><span class="status-badge status-qualified">Qualified</span></td><td>Today, 10:35 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">PN</div></td><td><div class="student-info"><div class="student-name">Priya Nair</div><div class="student-phone">+91 77362 99881</div></div></td><td><div class="student-course">MBA</div><div class="student-desc">Master of Business Admin.</div></td><td><span class="status-badge status-followup">Follow-up</span></td><td>Today, 09:47 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">AS</div></td><td><div class="student-info"><div class="student-name">Arjun Sahu</div><div class="student-phone">+91 88123 45678</div></div></td><td><div class="student-course">BCA</div><div class="student-desc">Bachelor of Computer App.</div></td><td><span class="status-badge status-lost">Lost</span></td><td>Today, 09:12 AM</td><td><span class="dots">⋮</span></td></tr>
+          <tr><td><div class="avatar-cell">NK</div></td><td><div class="student-info"><div class="student-name">Nidhi Kulkarni</div><div class="student-phone">+91 99087 65432</div></div></td><td><div class="student-course">B.Tech ECE</div><div class="student-desc">Electronics &amp; Comm.</div></td><td><span class="status-badge status-admission">Admission</span></td><td>Yesterday, 4:20 PM</td><td><span class="dots">⋮</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <button class="page-btn" disabled>←</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn" disabled>→</button>
+      <select class="per-page"><option>50 per page</option><option>100 per page</option><option>250 per page</option><option>500 per page</option></select>
+    </div>
+  </main>
+  <aside class="detail-drawer" id="detailDrawer">
+    <div class="drawer-header"><div class="drawer-name">Ananya Singh</div><button class="close-btn" onclick="closeDrawer()">✕</button></div>
+    <div class="drawer-tabs"><button class="tab-btn active">Overview</button><button class="tab-btn">Activity</button><button class="tab-btn">Notes</button><button class="tab-btn">Files</button></div>
+    <div class="drawer-body">
+      <div class="drawer-section"><div class="drawer-section-title">Contact</div>
+        <div class="contact-row"><div class="contact-icon">📞</div><div class="contact-label">Call</div><div class="contact-value">+91 98765 43210</div></div>
+        <div class="contact-row"><div class="contact-icon">💬</div><div class="contact-label">WhatsApp</div><div class="contact-value">+91 98765 43210</div></div>
+        <div class="contact-row"><div class="contact-icon">📱</div><div class="contact-label">SMS</div><div class="contact-value">+91 98765 43210</div></div>
+        <div class="contact-row"><div class="contact-icon">✉️</div><div class="contact-label">Email</div><div class="contact-value">ananya@example.com</div></div>
+      </div>
+      <div class="drawer-section"><div class="drawer-section-title">Stage</div>
+        <div class="stage-wrap"><div class="stage-label">Application stage</div><select class="stage-select"><option>New</option><option>Contacted</option><option>Qualified</option><option>Follow-up</option><option>Admission</option><option>Lost</option></select></div>
+      </div>
+      <div class="drawer-section"><div class="drawer-section-title">Notes</div>
+        <div class="note-item"><div class="note-avatar">NP</div><div class="note-meta"><div class="note-author">Neha Patel</div><div class="note-time">Today, 10:15 AM</div><div class="note-body">Interested in BBA, requested callback tomorrow.</div></div></div>
+        <div class="note-item"><div class="note-avatar">RK</div><div class="note-meta"><div class="note-author">Rohan Kapoor</div><div class="note-time">Yesterday, 4:30 PM</div><div class="note-body">Submitted documents via portal.</div></div></div>
+      </div>
+      <div class="send-bar"><input type="text" placeholder="Add a note..."><button disabled>Send</button></div>
+    </div>
+  </aside>
+</div>
+<script>
+  const rows=document.querySelectorAll('table tbody tr'),drawer=document.getElementById('detailDrawer'),drawerName=drawer.querySelector('.drawer-name');
+  rows.forEach(row=>{row.style.cursor='pointer';row.addEventListener('click',()=>{drawerName.textContent=row.querySelector('.student-name').textContent;drawer.classList.add('open');rows.forEach(r=>r.style.background='');row.style.background='#1c1e23';})});
+  function closeDrawer(){drawer.classList.remove('open')}
+  drawer.querySelector('.close-btn').addEventListener('click',closeDrawer);
+</script>
+</body>
+</html>
