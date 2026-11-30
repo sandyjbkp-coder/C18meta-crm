@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colleges18 Meta Ads — System Architecture</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #08090a;
+    color: #f7f8f8;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  p.sub {
+    color: #a3a3a3;
+    font-size: 12px;
+    margin-bottom: 24px;
+  }
+  .diagram-wrap {
+    overflow: auto;
+    border: 1px solid #23252a;
+    border-radius: 8px;
+    padding: 16px;
+    background: #08090a;
+  }
+  svg {
+    display: block;
+    background: #08090a;
+    width: 100%;
+    height: auto;
+    min-height: 560px;
+  }
+  .legend {
+    margin-top: 20px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    color: #a3a3a3;
+    font-size: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .legend-dot.auth { background: #5e6ad2; }
+  .legend-dot.http { background: #22c55e; }
+  .legend-dot.store { background: #f59e0b; }
+  .legend-dot.ui { background: #a3a3a3; }
+  @media (max-width: 700px) {
+    body { padding: 12px; }
+    h1 { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Colleges18 Meta Ads — System Architecture</h1>
+<p class="sub">Dark-admin theme · CRM web app + Android client → Meta OAuth → Graph API v19.0</p>
+
+<div class="diagram-wrap">
+<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5e6ad2" />
+    </marker>
+    <marker id="arrow-store" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrow-ext" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22c55e" />
+    </marker>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background grid -->
+  <rect width="1000" height="620" fill="#08090a" />
+  <path d="M0 40 h1000" stroke="#141516" stroke-width="1" />
+  <path d="M40 0 v620" stroke="#141516" stroke-width="1" />
+  <path d="M200 40 h800" stroke="#141516" stroke-width="1" />
+  <path d="M360 40 h640" stroke="#141516" stroke-width="1" />
+  <path d="M520 40 h480" stroke="#141516" stroke-width="1" />
+  <path d="M680 40 h320" stroke="#141516" stroke-width="1" />
+
+  <!-- Column labels -->
+  <text x="100" y="30" fill="#6e6b66" font-size="11" text-anchor="middle" letter-spacing="0.1em">Frontends</text>
+  <text x="280" y="30" fill="#6e6b66" font-size="11" text-anchor="middle" letter-spacing="0.1em">App layer</text>
+  <text x="440" y="30" fill="#6e6b66" font-size="11" text-anchor="middle" letter-spacing="0.1em">Data &amp; auth</text>
+  <text x="600" y="30" fill="#6e6b66" font-size="11" text-anchor="middle" letter-spacing="0.1em">Meta platform</text>
+
+  <!-- ===== Column 1: Frontends ===== -->
+  <g transform="translate(40, 80)">
+    <!-- CRM Web App -->
+    <rect x="20" y="60" width="120" height="78" rx="8" fill="#141516" stroke="#23252a" stroke-width="1" />
+    <text x="80" y="92" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">CRM Web App</text>
+    <text x="80" y="110" fill="#a3a3a3" font-size="10.5" text-anchor="middle">colleges18-crm.html</text>
+
+    <!-- Android App -->
+    <rect x="20" y="170" width="120" height="78" rx="8" fill="#141516" stroke="#23252a" stroke-width="1" />
+    <text x="80" y="202" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">Android App</text>
+    <text x="80" y="220" fill="#a3a3a3" font-size="10.5" text-anchor="middle">com.example.metaads</text>
+  </g>
+
+  <!-- ===== Column 2: App layer ===== -->
+  <g transform="translate(200, 80)">
+    <!-- MetaViewModel -->
+    <rect x="20" y="200" width="120" height="78" rx="8" fill="#141516" stroke="#23252a" stroke-width="1" />
+    <text x="80" y="232" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">MetaViewModel</text>
+    <text x="80" y="250" fill="#a3a3a3" font-size="10.5" text-anchor="middle">UI state + events</text>
+
+    <!-- MetaRepository -->
+    <rect x="20" y="320" width="120" height="98" rx="8" fill="#141516" stroke="#23252a" stroke-width="1" />
+    <text x="80" y="352" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">MetaRepository</text>
+    <text x="80" y="370" fill="#a3a3a3" font-size="10.5" text-anchor="middle">Graph API calls</text>
+    <text x="80" y="388" fill="#a3a3a3" font-size="10.5" text-anchor="middle">→ UI models</text>
+
+    <!-- MetaApiClient -->
+    <rect x="20" y="450" width="120" height="78" rx="8" fill="#141516" stroke="#23252a" stroke-width="1" />
+    <text x="80" y="482" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">MetaApiClient</text>
+    <text x="80" y="500" fill="#a3a3a3" font-size="10.5" text-anchor="middle">Retrofit + OkHttp</text>
+  </g>
+
+  <!-- ===== Column 3: Data & auth ===== -->
+  <g transform="translate(360, 80)">
+    <!-- AuthManager -->
+    <rect x="20" y="60" width="120" height="98" rx="8" fill="#141516" stroke="#23252a" stroke-width="1" />
+    <text x="80" y="92" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">AuthManager</text>
+    <text x="80" y="110" fill="#a3a3a3" font-size="10.5" text-anchor="middle">OAuth 2.0 flow</text>
+    <text x="80" y="128" fill="#a3a3a3" font-size="10.5" text-anchor="middle">code → token</text>
+
+    <!-- OAuthWebViewActivity -->
+    <rect x="20" y="190" width="120" height="78" rx="8" fill="#141516" stroke="#23252a" stroke-width="1" />
+    <text x="80" y="222" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">OAuthWebView</text>
+    <text x="80" y="240" fill="#a3a3a3" font-size="10.5" text-anchor="middle">Activity (WebView)</text>
+
+    <!-- DataStore -->
+    <rect x="20" y="300" width="120" height="78" rx="8" fill="#141516" stroke="#f59e0b" stroke-width="2" />
+    <text x="80" y="332" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">DataStore</text>
+    <text x="80" y="350" fill="#a3a3a3" font-size="10.5" text-anchor="middle">Token persistence</text>
+  </g>
+
+  <!-- ===== Column 4: Meta platform ===== -->
+  <g transform="translate(520, 80)">
+    <!-- Facebook OAuth dialog -->
+    <rect x="20" y="60" width="120" height="78" rx="8" fill="#0f1012" stroke="#5e6ad2" stroke-width="1" />
+    <text x="80" y="92" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">Facebook</text>
+    <text x="80" y="110" fill="#a3a3a3" font-size="10.5" text-anchor="middle">OAuth dialog</text>
+    <text x="80" y="128" fill="#a3a3a3" font-size="10.5" text-anchor="middle">facebook.com</text>
+
+    <!-- Meta Graph API -->
+    <rect x="20" y="190" width="120" height="98" rx="8" fill="#0f1012" stroke="#22c55e" stroke-width="1" />
+    <text x="80" y="222" fill="#f7f8f8" font-size="12.5" font-weight="600" text-anchor="middle">Meta Graph API</text>
+    <text x="80" y="240" fill="#a3a3a3" font-size="10.5" text-anchor="middle">graph.facebook.com</text>
+    <text x="80" y="258" fill="#a3a3a3" font-size="10.5" text-anchor="middle">v19.0 REST</text>
+  </g>
+
+  <!-- ===== Edges ===== -->
+  <!-- User → frontends -->
+  <line x1="160" y1="99" x2="200" y2="99" stroke="#a3a3a3" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="160" y1="209" x2="200" y2="209" stroke="#a3a3a3" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Android App → AuthManager -->
+  <line x1="160" y1="255" x2="200" y2="120" stroke="#5e6ad2" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- AuthManager → OAuthWebView -->
+  <line x1="80" y1="158" x2="80" y2="190" stroke="#5e6ad2" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- OAuthWebView → Facebook OAuth dialog -->
+  <line x1="140" y1="229" x2="520" y2="99" stroke="#5e6ad2" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Facebook OAuth → AuthManager (redirect back) -->
+  <line x1="520" y1="140" x2="140" y2="158" stroke="#5e6ad2" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- AuthManager → Graph API (token exchange) -->
+  <line x1="140" y1="120" x2="520" y2="250" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Graph API → AuthManager (tokens back) -->
+  <line x1="520" y1="280" x2="140" y2="99" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- AuthManager → DataStore -->
+  <line x1="80" y1="158" x2="80" y2="300" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-store)" />
+
+  <!-- DataStore ← AuthManager (read) -->
+  <line x1="80" y1="378" x2="80" y2="128" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-store)" />
+
+  <!-- MetaRepository → AuthManager (token) -->
+  <line x1="200" y1="369" x2="360" y2="120" stroke="#a3a3a3" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- MetaRepository → MetaApiClient -->
+  <line x1="80" y1="418" x2="80" y2="450" stroke="#a3a3a3" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- MetaApiClient → Graph API -->
+  <line x1="140" y1="489" x2="520" y2="240" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Graph API → MetaRepository (responses) -->
+  <line x1="520" y1="240" x2="140" y2="370" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- MetaViewModel → MetaRepository -->
+  <line x1="80" y1="239" x2="80" y2="320" stroke="#a3a3a3" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Android App → MetaViewModel -->
+  <line x1="160" y1="209" x2="200" y2="239" stroke="#a3a3a3" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- CRM Web App standalone note -->
+  <line x1="160" y1="99" x2="200" y2="99" stroke="#a3a3a3" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- ===== Legend ===== (drawn below via HTML) -->
+
+</svg>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot auth"></div><span>OAuth / auth flow</span></div>
+  <div class="legend-item"><div class="legend-dot http"></div><span>Graph API REST calls</span></div>
+  <div class="legend-item"><div class="legend-dot store"></div><span>Token persistence (DataStore)</span></div>
+  <div class="legend-item"><div class="legend-dot ui"></div><span>Internal app calls</span></div>
+</div>
+
+</body>
+</html>
